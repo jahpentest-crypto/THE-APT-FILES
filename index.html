@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11131b">
+<meta name="description" content="THE APT FILES — a classic action-comic series turning advanced cyber threats into stories for defenders.">
+<meta name="author" content="@MrR0B07_CEO &amp; @101jah">
+<meta property="og:title" content="THE APT FILES — Five Seasons">
+<meta property="og:description" content="Forty case files across five seasons. Battles for data, mapped to MITRE ATT&CK and D3FEND. One team learning to see what others miss.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic-book cover of THE APT FILES: a hooded Phantom looming behind three cybersecurity defenders.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<title>THE APT FILES — Five Seasons</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="season-data.js"></script>
+<script defer src="seasons/season-02.js"></script>
+<script defer src="seasons/season-03.js"></script>
+<script defer src="seasons/season-04.js"></script>
+<script defer src="seasons/season-05.js"></script>
+<script defer src="seasons/intel.js"></script>
+<script defer src="assets/comic-panels.js"></script>
+<script defer src="assets/lettering.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><span>CLASSIFIED COMIC ARCHIVE</span><span>5 SEASONS / 40 FILES</span><span>TRUST NOTHING. VERIFY EVERYTHING.</span></div>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="THE APT FILES home"><span class="brand-the">THE</span><span class="brand-name">APT <b>FILES</b></span><span class="brand-tag">CYBER THREAT CHRONICLES</span></a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="premiere.html">PREMIERE</a><a href="#season">THE FILES</a><a href="#reader">READ COMICS</a><a href="#cast">THE CAST</a><a href="#field-notes">FIELD NOTES</a><a href="#security">SITE SECURITY</a></nav>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="red-stamp">NEW</span> SEASONS 01–05 // FORTY CASE FILES</p>
+    <h1 id="hero-title">THE APT<br><em>FILES</em></h1>
+    <p class="hero-deck">Every attack has a story.<br>Every defender has a mission.</p>
+    <p class="hero-description">A classic action-comic universe where advanced threat tradecraft collides with the people sworn to defend the data.</p>
+    <p class="creators">CREATED BY <b>@MrR0B07_CEO</b> &amp; <b>@101jah</b></p>
+    <div class="hero-actions"><a class="button button-red" href="#reader" id="hero-read">OPEN FILE 001 <span aria-hidden="true">➜</span></a><a class="button button-yellow" href="premiere.html">WATCH THE TRAILER</a><a class="button button-outline" href="#season">EXPLORE ALL SEASONS</a></div>
+    <div class="hero-meta"><span>40 EPISODES</span><i></i><span>5–8 MIN READS</span><i></i><span>ATT&CK FIELD NOTES</span></div>
+  </div>
+  <figure class="hero-art"><img src="assets/season-one-cover.webp" alt="Inked comic-book cover: Nina, Marcus and Alex charge forward through sparks and torn cables while the giant hooded Phantom spreads its arms over a city under a blood-red sky." width="1264" height="784"><figcaption>THE BATTLE FOR DATA BEGINS.</figcaption></figure>
+  <div class="burst burst-one" aria-hidden="true">ALERT!</div><div class="burst burst-two" aria-hidden="true">WHOOSH!</div>
+</section>
+<section class="manifesto strip"><span class="strip-label">THE CODE</span><p>Know the adversary. Protect the people. Defend the data.</p><span class="strip-number">01—40</span></section>
+<section class="section season-section" id="season" aria-labelledby="season-title">
+  <div class="section-heading"><div><p class="eyebrow">THE COMPLETE RUN</p><h2 id="season-title">FIVE SEASONS <span>— THE APT FILES</span></h2></div><p class="section-intro">Five seasons, forty standalone cases, one continuing cast. Pick a season or search, then open a file to read its eight comic pages.</p></div>
+  <div id="season-tabs" class="season-tabs" role="group" aria-label="Filter by season"></div>
+  <div id="season-banner" class="season-banner" hidden></div>
+  <div class="filter-row"><label class="search-label" for="episode-search">FIND A CASE</label><input id="episode-search" type="search" placeholder="Search title, threat, or technique…" autocomplete="off" spellcheck="false"><span id="result-count" class="result-count" aria-live="polite">40 FILES</span></div>
+  <div id="episode-grid" class="episode-grid" aria-live="polite"></div><p id="no-results" class="no-results" hidden>No matching files. Try another keyword.</p>
+</section>
+<section class="reader-section" id="reader" aria-labelledby="reader-title">
+  <div class="reader-topline"><span>LIVE COMIC READER</span><span id="reader-file-number">FILE 001</span></div>
+  <div class="reader-heading"><div><p class="eyebrow">OPEN CASE FILE</p><h2 id="reader-title">THE SILENT PHANTOM</h2><p id="reader-summary" class="reader-summary"></p><p class="creators">CREATED BY <b>@MrR0B07_CEO</b> &amp; <b>@101jah</b></p></div><div class="reader-stamp">TOP<br><b>SECRET</b></div></div>
+  <div class="reader-toolbar"><div class="page-progress"><span id="page-label">PAGE 1 OF 8</span><div class="progress-track"><span id="progress-fill"></span></div></div><div class="reader-controls"><button class="control-button" id="prev-page" type="button" aria-label="Previous comic page">← PREV</button><button class="control-button control-next" id="next-page" type="button" aria-label="Next comic page">NEXT →</button></div></div>
+  <div id="comic-page" class="comic-page" aria-live="polite" aria-atomic="true"></div><div class="page-dots" id="page-dots" aria-label="Choose a comic page"></div>
+  <div class="reader-bottom"><button class="control-button control-next" id="next-page-bottom" type="button">NEXT PAGE →</button><button id="next-episode" class="button button-yellow" type="button">NEXT FILE ➜</button><span id="reader-note">One scene per page. Read the dialogue, then check the defender’s field note.</span></div>
+</section>
+<section class="section cast-section" id="cast" aria-labelledby="cast-title"><div class="section-heading"><div><p class="eyebrow">THE REGULARS</p><h2 id="cast-title">MEET THE <span>PLAYERS</span></h2></div><p class="section-intro">The story follows a recurring SOC team. The Phantom is an original fictional persona—not a real-world attribution.</p></div><div id="cast-grid" class="cast-grid"></div></section>
+<section class="field-section" id="field-notes" aria-labelledby="field-title"><div class="section-heading"><div><p class="eyebrow">BEYOND THE SPEECH BUBBLES</p><h2 id="field-title">FIELD <span>NOTES</span></h2></div><p class="section-intro">Every technique label links to MITRE ATT&CK, and defender notes name MITRE D3FEND countermeasures. Technique IDs were checked against ATT&amp;CK v20.2. The choice of countermeasures and the simulated logs are the authors’ own teaching picks, not official MITRE mappings.</p></div>
+  <div class="field-grid"><article class="field-card"><span class="field-icon">⌖</span><h3>ATT&CK MAPPING</h3><p>Technique IDs describe behavior, not a complete attack recipe. A mapped technique is not proof that a named actor conducted a fictional scene.</p></article><article class="field-card"><span class="field-icon">◈</span><h3>REAL-WORLD CONTEXT</h3><p>Group profiles and public campaigns are research lenses. Our characters, dialogue, and defensive outcomes are dramatized for education.</p></article><article class="field-card"><span class="field-icon">⚑</span><h3>DEFENDER TAKEAWAYS</h3><p>Each scene closes with a defensive control or investigation idea. Validate recommendations against your environment and response procedures.</p></article></div>
+  <div id="source-list" class="source-list"></div>
+</section>
+<section class="security-section" id="security" aria-labelledby="security-title"><div class="section-heading"><div><p class="eyebrow">BUILT TO SHARE, BUILT TO STAY SMALL</p><h2 id="security-title">THE WEB <span>DEFENSE FILE</span></h2></div><p class="section-intro">A dependency-free static reader with no accounts, comments, analytics, uploads, or backend APIs.</p></div>
+  <div class="security-intro"><strong>SECURITY POSTURE, NOT A CERTIFICATION.</strong><p>The site is designed with relevant OWASP Top 10:2025 risks in mind. The Top 10 is an awareness document, not a pass/fail certification. Production security also depends on hosting configuration, HTTPS, deployment controls, and ongoing review.</p></div>
+  <div id="owasp-grid" class="owasp-grid"></div><div class="deploy-note"><b>DEPLOYMENT REMINDER:</b> Publish over HTTPS and configure the supplied <code>_headers</code> file on a host that supports it. The HTML CSP meta tag is only a fallback; it cannot replace HTTP security headers such as <code>frame-ancestors</code> or HSTS.</div><a class="text-link" href="SECURITY.md">Read the full security and deployment notes ↗</a>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-brand">THE APT <b>FILES</b></div><p>TRUST NOTHING. VERIFY EVERYTHING.</p><div class="creators">CREATED BY <b>@MrR0B07_CEO</b> &amp; <b>@101jah</b></div><small>Original fictional comic universe. Threat research is linked to public MITRE ATT&amp;CK and OWASP resources. MITRE ATT&amp;CK® and D3FEND™ are trademarks of The MITRE Corporation. This site is not affiliated with or endorsed by MITRE or OWASP. © THE APT FILES, @MrR0B07_CEO &amp; @101jah.</small></footer>
+<noscript><div class="noscript">This comic archive needs JavaScript enabled to load the episode reader. No data is sent to a server by the reader.</div></noscript>
+</body></html>

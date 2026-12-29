@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Forty cases. One shadow. Watch the trailer for THE APT FILES, a five-season cybersecurity comic, then read File 001.">
+<meta name="author" content="@MrR0B07_CEO &amp; @101jah">
+<meta property="og:title" content="THE APT FILES — The Premiere">
+<meta property="og:description" content="Forty cases. One shadow. Watch the trailer for THE APT FILES, a five-season cybersecurity comic, then read File 001.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic-book cover of THE APT FILES: a hooded Phantom looming behind three cybersecurity defenders.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<title>THE APT FILES — The Premiere</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="premiere.css">
+<script defer src="premiere.js"></script>
+</head>
+<body>
+<main>
+<section class="stage" id="stage" data-state="ready" aria-label="Trailer">
+  <div class="curtain opening">
+    <img class="curtain-art" src="assets/covers/s1.webp" alt="">
+    <p class="kicker">THE PREMIERE</p>
+    <h1>THE APT <em>FILES</em></h1>
+    <p class="pitch">The quietest intruder already has your password.</p>
+    <div class="curtain-actions"><button class="button button-red" id="play-sound" type="button">PLAY TRAILER WITH SOUND</button><button class="button button-outline" id="play-silent" type="button">PLAY SILENT</button></div>
+  </div>
+  <div class="film" id="film"></div>
+  <p class="caption" id="caption" aria-live="polite"></p>
+  <div class="film-controls"><button id="pause" type="button">PAUSE</button><button id="sound" type="button" aria-pressed="false">SOUND OFF</button><div class="film-track"><span id="film-bar"></span></div><button id="skip" type="button">SKIP</button></div>
+  <div class="curtain ending">
+    <img class="curtain-art" src="assets/season-one-cover.webp" alt="">
+    <p class="kicker">ALL FIVE SEASONS. OPEN NOW.</p>
+    <h2>THE APT <em>FILES</em></h2>
+    <p class="creators">CREATED BY <b>@MrR0B07_CEO</b> &amp; <b>@101jah</b></p>
+    <div class="curtain-actions"><a class="button button-red" id="read-now" href="index.html#reader">READ FILE 001</a><button class="button button-outline" id="replay" type="button">WATCH AGAIN</button></div>
+  </div>
+</section>
+<section class="bill" aria-labelledby="bill-title">
+  <h2 id="bill-title">Five seasons. Forty cases.</h2>
+  <ol>
+    <li><img src="assets/covers/s1.webp" alt="The hooded Phantom holds a glowing red cable in a corridor of servers." width="1264" height="480" loading="lazy"><div class="bill-text"><h3>The Invisible Enemy</h3><p>Season One. Every attack has a story. Every defender has a mission.</p></div></li>
+    <li><img src="assets/covers/s2.webp" alt="The Phantom leans over a gold crown on a heap of cash." width="1264" height="480" loading="lazy"><div class="bill-text"><h3>Crown of Shadows</h3><p>Season Two. Follow the money, then follow the people who move it.</p></div></li>
+    <li><img src="assets/covers/s3.webp" alt="The Phantom walks through snow beneath telephone wires and a red lamp." width="1264" height="480" loading="lazy"><div class="bill-text"><h3>Winter Wire</h3><p>Season Three. Edges break first. Cores stay quiet until they are needed.</p></div></li>
+    <li><img src="assets/covers/s4.webp" alt="A giant dark wave rises over a city of servers." width="1264" height="480" loading="lazy"><div class="bill-text"><h3>Cloud Tide</h3><p>Season Four. The cloud never sleeps. Neither should the defenders watching it.</p></div></li>
+    <li><img src="assets/covers/s5.webp" alt="Marcus, Nina and Alex stand together against a red sunrise." width="1264" height="480" loading="lazy"><div class="bill-text"><h3>Zero Day Dawn</h3><p>Season Five. Recovery is a discipline. Practise it before the morning it matters.</p></div></li>
+  </ol>
+</section>
+<section class="finale"><p>Read every file in your browser. No account, no tracking, and every attack linked to MITRE ATT&amp;CK.</p><a class="button button-red" href="index.html#reader">READ FILE 001</a></section>
+</main>
+<footer class="site-footer"><div class="footer-brand">THE APT <b>FILES</b></div><p>TRUST NOTHING. VERIFY EVERYTHING.</p><div class="creators">CREATED BY <b>@MrR0B07_CEO</b> &amp; <b>@101jah</b></div><small>Original fictional comic universe. Threat research is linked to public MITRE ATT&amp;CK and OWASP resources. MITRE ATT&amp;CK® and D3FEND™ are trademarks of The MITRE Corporation. This site is not affiliated with or endorsed by MITRE or OWASP. © THE APT FILES, @MrR0B07_CEO &amp; @101jah.</small></footer>
+<noscript><div class="noscript">The trailer and the comic reader need JavaScript enabled.</div></noscript>
+</body></html>

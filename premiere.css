@@ -1,0 +1,48 @@
+/* THE APT FILES — premiere page. Uses the colour and type variables from styles.css. */
+.stage{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#000;isolation:isolate}
+.stage [hidden]{display:none}
+.film{position:absolute;inset:9vh 0;overflow:hidden;background:#000}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:none linear both}
+.move-in{animation-name:cam-in}.move-push{animation-name:cam-push}.move-left{animation-name:cam-left}.move-right{animation-name:cam-right}
+@keyframes cam-in{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes cam-push{from{transform:scale(1.02)}to{transform:scale(1.28)}}
+@keyframes cam-left{from{transform:scale(1.12) translateX(2.5%)}to{transform:scale(1.12) translateX(-2.5%)}}
+@keyframes cam-right{from{transform:scale(1.12) translateX(-2.5%)}to{transform:scale(1.12) translateX(2.5%)}}
+.is-paused .shot,.is-paused .caption span{animation-play-state:paused}
+.caption{position:absolute;z-index:2;left:50%;bottom:13vh;transform:translateX(-50%);width:max-content;max-width:min(88vw,1000px);margin:0;text-align:center}
+.caption span{display:inline-block;background:var(--yellow);color:#0b0d12;border:4px solid #050608;box-shadow:6px 6px 0 #000;padding:.28em .6em .34em;font:italic 900 clamp(26px,4.6vw,60px)/1.05 var(--comic);text-transform:uppercase;animation:slam .22s ease-out both}
+.caption-voice span{background:#fffdf3;text-transform:none}
+.caption b{display:table;margin:0 auto -4px 6px;position:relative;z-index:1;background:var(--red);color:#fff;border:3px solid #050608;padding:3px 12px;font:900 clamp(13px,1.4vw,18px) var(--comic);letter-spacing:2px}
+.caption-card{bottom:auto;top:50%;transform:translate(-50%,-50%)}
+.caption-card span{background:none;border:0;box-shadow:none;color:var(--paper);font-size:clamp(44px,9vw,128px)}
+.caption-clock span{color:var(--red);font-style:normal;letter-spacing:.04em}
+@keyframes slam{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}
+.film-controls{position:absolute;z-index:3;left:0;right:0;bottom:0;height:9vh;display:none;align-items:center;gap:10px;padding:0 22px}
+.film-controls button{background:transparent;color:var(--paper);border:0;padding:12px 10px;font:900 12px var(--comic);letter-spacing:1.5px;cursor:pointer}
+.film-controls button:hover{color:var(--yellow)}
+.film-track{flex:1;height:4px;background:#2a3040}.film-track span{display:block;width:0;height:100%;background:var(--red);transition:width .3s linear}
+[data-state=playing] .film-controls{display:flex}
+.curtain{position:absolute;inset:0;display:grid;place-content:end center;justify-items:center;text-align:center;gap:14px;padding:24px 24px 7vh;background:#000}
+.curtain-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-2}
+.curtain{z-index:1}.curtain:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 25%,#000b 58%,#000 92%)}
+.curtain p{margin:0}
+.curtain .kicker{font:900 clamp(13px,1.6vw,19px) var(--comic);letter-spacing:5px;color:var(--yellow)}
+.curtain h1,.curtain h2{margin:0;font:italic 900 clamp(76px,13vw,190px)/.84 var(--comic);letter-spacing:-.03em;color:var(--paper);text-shadow:5px 5px 0 var(--redDark),10px 10px 0 #000}
+.curtain h1 em,.curtain h2 em{color:var(--red);font-style:italic}
+.curtain .pitch{max-width:44ch;text-wrap:balance;font:italic 900 clamp(20px,2.6vw,32px)/1.15 var(--comic);text-transform:uppercase;color:#fff;margin-top:14px}
+.curtain .creators{margin-top:4px}
+.curtain-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.stage .button{font-size:15px;padding:15px 21px}
+.ending{display:none}[data-state=ended] .ending{display:grid}[data-state=playing] .opening,[data-state=ended] .opening{display:none}
+.bill{max-width:var(--max);margin:0 auto;padding:72px 22px 30px}
+.bill h2{font:italic 900 clamp(38px,6vw,72px)/.9 var(--comic);margin:0 0 30px;color:var(--paper)}
+.bill ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.bill li{position:relative;overflow:hidden;border:4px solid var(--paper);background:#000}
+.bill img{display:block;width:100%;height:auto;aspect-ratio:1264/480;object-fit:cover}
+.bill-text{position:absolute;inset:auto 0 0;padding:90px 24px 18px;background:linear-gradient(transparent,#000d 65%)}
+.bill-text h3{margin:0;font:italic 900 clamp(30px,5vw,60px)/.95 var(--comic);color:var(--yellow);text-shadow:3px 3px 0 #000}
+.bill-text p{margin:6px 0 0;font-weight:700;font-size:clamp(15px,1.6vw,19px);color:#fff}
+.finale{max-width:var(--max);margin:0 auto;padding:36px 22px 84px;text-align:center}
+.finale p{margin:0 auto 24px;max-width:46ch;font-size:18px;color:#d6dbe4}
+@media(max-width:700px){.film{inset:12vh 0 22vh}.shot-group{top:50%;height:auto;aspect-ratio:830/480;transform-origin:50% 50%!important;translate:0 -50%}.caption{bottom:12vh;width:92vw}.caption-card{bottom:auto}.film-controls{height:10vh;gap:4px;padding:0 10px}.curtain{gap:14px}.bill li{border-width:3px}.bill-text{position:static;padding:14px;background:#000}}
+@media(prefers-reduced-motion:reduce){.shot,.caption span{animation:none}.film-track span{transition:none}}
