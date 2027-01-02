@@ -110,7 +110,7 @@ Hands-on, live-range training is a separate project. Its prerequisites are a leg
 
 ## Open questions
 
-- Should the simulated inbox (phishing lesson) be part of File 001 or its own case?
+- Default: the simulated inbox belongs in File 002 (*The Dream Job Trap*), which is a recruiter phishing story. File 001 stays the first playable case. Confirm or change this.
 
 - Should bot difficulty be chosen by the player, or scale with the number of people in the session?
 - Who will run the paper playtests?
