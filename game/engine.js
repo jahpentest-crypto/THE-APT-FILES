@@ -25,13 +25,13 @@
   // Case File 001, The Silent Phantom. Rounds 1-7 are played; the debrief closes the case.
   // trap: true means the tool in view is legitimate, so containing it is a false positive.
   var ROUNDS = [
-    { id: 1, scene: 'The build server', feed: 'A build job runs outside its usual window.', redScript: 'trusted_update', good: ['investigate'], trap: false, caption: 'Somewhere in the shadows, months of patient reconnaissance appear to pay off.' },
-    { id: 2, scene: 'The quiet morning', feed: 'Outbound traffic drifts from its baseline.', redScript: 'slow_checkin', good: ['query', 'correlate'], trap: false, caption: 'The dashboards are green. One small line on one screen is not.' },
-    { id: 3, scene: 'The borrowed key', feed: 'A valid account logs in through an unusual path.', redScript: 'valid_account', good: ['investigate', 'correlate'], trap: false, caption: 'The attacker does not need to make a noisy entrance if legitimate access has already been abused.' },
-    { id: 4, scene: 'A familiar tool', feed: 'An approved admin script runs. The context around it is odd.', redScript: 'signed_script', good: ['investigate'], trap: true, caption: 'A legitimate administration tool can still be used in an intrusion. The tool name alone is not the verdict.' },
-    { id: 5, scene: 'The first anomaly', feed: 'The update host and identity activity line up on one timeline.', redScript: 'valid_account', good: ['correlate', 'query'], trap: false, caption: 'The investigation changes when independent signals begin to line up.' },
-    { id: 6, scene: 'Checkmate', feed: 'The incident board lights red.', redScript: 'signed_script', good: ['contain', 'preserve'], trap: false, caption: 'The team moves from alert triage to coordinated incident response.' },
-    { id: 7, scene: 'The last light', feed: 'One unexplained beacon blinks, then disappears.', redScript: 'slow_checkin', good: ['query', 'preserve', 'contain'], trap: false, caption: 'The immediate intrusion is contained in our fictional scenario. The investigation is not over.' }
+    { id: 1, visible: true, scene: 'The build server', feed: 'A build job runs outside its usual window.', redScript: 'trusted_update', good: ['investigate'], trap: false, caption: 'Somewhere in the shadows, months of patient reconnaissance appear to pay off.' },
+    { id: 2, visible: false, scene: 'The quiet morning', feed: 'Outbound traffic drifts from its baseline.', redScript: 'slow_checkin', good: ['query', 'correlate'], trap: false, caption: 'The dashboards are green. One small line on one screen is not.' },
+    { id: 3, visible: false, scene: 'The borrowed key', feed: 'A valid account logs in through an unusual path.', redScript: 'valid_account', good: ['investigate', 'correlate'], trap: false, caption: 'The attacker does not need to make a noisy entrance if legitimate access has already been abused.' },
+    { id: 4, visible: true, scene: 'A familiar tool', feed: 'An approved admin script runs. The context around it is odd.', redScript: 'signed_script', good: ['investigate'], trap: true, caption: 'A legitimate administration tool can still be used in an intrusion. The tool name alone is not the verdict.' },
+    { id: 5, visible: false, scene: 'The first anomaly', feed: 'The update host and identity activity line up on one timeline.', redScript: 'valid_account', good: ['correlate', 'query'], trap: false, caption: 'The investigation changes when independent signals begin to line up.' },
+    { id: 6, visible: true, scene: 'Checkmate', feed: 'The incident board lights red.', redScript: 'signed_script', good: ['contain', 'preserve'], trap: false, caption: 'The team moves from alert triage to coordinated incident response.' },
+    { id: 7, visible: false, scene: 'The last light', feed: 'One unexplained beacon blinks, then disappears.', redScript: 'slow_checkin', good: ['query', 'preserve', 'contain'], trap: false, caption: 'The immediate intrusion is contained in our fictional scenario. The investigation is not over.' }
   ];
 
   function createGame(humanSeats) {
@@ -45,11 +45,13 @@
 
   function isBot(game, seat) { return game.humans.indexOf(seat) < 0; }
 
-  // Bots follow scripted rules. Red bots play the storyline card; blue bots take the
-  // first correct action, spreading picks across seats. On a trap round they only investigate.
+  // Bots follow scripted rules. Red bots play the storyline card. Blue bots spot only
+  // obvious signals (visible rounds), where they take the first correct action. On subtle
+  // rounds they investigate, so they miss the key signal unless a human picks it.
+  // On trap rounds they only investigate. Every blue bot makes the same pick.
   function botBlueAction(round, blueIndex) {
-    if (round.trap) return 'investigate';
-    return round.good[blueIndex % round.good.length];
+    if (round.trap || !round.visible) return 'investigate';
+    return round.good[0];
   }
 
   function resolveRound(round, redCard, blueActions) {

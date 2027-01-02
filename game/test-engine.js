@@ -49,5 +49,10 @@ assert.ok(mate.blueDelta >= 7);
 // 8. Unknown inputs are rejected.
 assert.throws(() => G.resolveRound(G.ROUNDS[0], 'made_up_card', ['investigate']));
 
+// 9. Bots miss subtle rounds and spot obvious ones.
+assert.strictEqual(G.botBlueAction(G.ROUNDS[1], 0), 'investigate');
+assert.strictEqual(G.botBlueAction(G.ROUNDS[0], 0), 'investigate');
+assert.strictEqual(G.botBlueAction(G.ROUNDS[5], 0), 'contain');
+
 console.log('ok: all engine checks passed');
 console.log('all-bot game result:', bots.redScore, 'red vs', bots.blueScore, 'blue ->', G.winner(bots));
