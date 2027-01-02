@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Red vs Blue: paper playtest pack</title>
+<style>
+body{font-family:Arial,sans-serif;color:#111;margin:18px;}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;border-bottom:2px solid #111;padding-bottom:4px;margin-top:24px;page-break-after:avoid}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{border:2px solid #111;padding:10px;height:130px;overflow:hidden;break-inside:avoid}
+.card h3{font-size:14px;margin:4px 0}.card p{margin:2px 0;font-size:11px}
+.tag{font-weight:bold;letter-spacing:.08em;font-size:9px!important}
+.red{background:#fdecea}.blue{background:#eaf1fb}
+.noise{font-size:10px!important;color:#555}
+table{border-collapse:collapse;width:100%;font-size:11px}td,th{border:1px solid #111;padding:4px;vertical-align:top;text-align:left}
+.form p{margin:10px 0;font-size:12px}.line{border-bottom:1px solid #111;height:18px}
+.note{font-size:11px;color:#333}
+@media print{h2{page-break-before:always}h2:first-of-type{page-break-before:auto}}
+</style></head><body>
+<h1>Red vs Blue: paper playtest pack (Case File 001)</h1>
+<p class="note">Fictional practice only. Print this page, cut the cards, and use the round sheet to score. Print the feedback form once per player. Do not write names or contact details on the forms.</p>
+<h2>1. Phantom cards (one per player on Red, plus a spare set)</h2>
+<div class="grid"><div class="card red"><p class="tag">PHANTOM MOVE</p><h3>Abuse a trusted update path</h3><p>ATT&amp;CK T1195.002</p><p class="noise">Noise 1</p></div>
+<div class="card red"><p class="tag">PHANTOM MOVE</p><h3>Use a valid account</h3><p>ATT&amp;CK T1078</p><p class="noise">Noise 1</p></div>
+<div class="card red"><p class="tag">PHANTOM MOVE</p><h3>Run a signed admin script</h3><p>ATT&amp;CK T1059.001</p><p class="noise">Noise 2</p></div>
+<div class="card red"><p class="tag">PHANTOM MOVE</p><h3>Send a slow outbound check-in</h3><p>ATT&amp;CK T1041</p><p class="noise">Noise 1</p></div>
+<div class="card red"><p class="tag">PHANTOM MOVE</p><h3>Hold still and wait</h3><p>No technique: the Phantom waits.</p><p class="noise">Noise 0</p></div></div>
+<h2>2. Blue action cards (one full set per Blue player)</h2>
+<div class="grid"><div class="card blue"><p class="tag">BLUE ACTION</p><h3>Investigate the source</h3></div>
+<div class="card blue"><p class="tag">BLUE ACTION</p><h3>Correlate two signals</h3></div>
+<div class="card blue"><p class="tag">BLUE ACTION</p><h3>Query the detection</h3></div>
+<div class="card blue"><p class="tag">BLUE ACTION</p><h3>Contain the host or account</h3></div>
+<div class="card blue"><p class="tag">BLUE ACTION</p><h3>Preserve evidence</h3></div></div>
+<h2>3. Round sheet (facilitator)</h2>
+<table><tr><th>#</th><th>Scene</th><th>Feed (read aloud)</th><th>Type</th><th>Blue evidence actions (correct)</th><th>Caption (read after reveal)</th></tr>
+<tr><td>1</td><td>The build server</td><td>A build job runs outside its usual window.</td><td>Obvious</td><td>Investigate the source</td><td>Somewhere in the shadows, months of patient reconnaissance appear to pay off.</td></tr>
+<tr><td>2</td><td>The quiet morning</td><td>Outbound traffic drifts from its baseline.</td><td>Subtle</td><td>Query the detection; Correlate two signals</td><td>The dashboards are green. One small line on one screen is not.</td></tr>
+<tr><td>3</td><td>The borrowed key</td><td>A valid account logs in through an unusual path.</td><td>Subtle</td><td>Investigate the source; Correlate two signals</td><td>The attacker does not need to make a noisy entrance if legitimate access has already been abused.</td></tr>
+<tr><td>4</td><td>A familiar tool</td><td>An approved admin script runs. The context around it is odd.</td><td>Obvious · Trap: legitimate tool</td><td>Investigate the source</td><td>A legitimate administration tool can still be used in an intrusion. The tool name alone is not the verdict.</td></tr>
+<tr><td>5</td><td>The first anomaly</td><td>The update host and identity activity line up on one timeline.</td><td>Subtle</td><td>Correlate two signals; Query the detection</td><td>The investigation changes when independent signals begin to line up.</td></tr>
+<tr><td>6</td><td>Checkmate</td><td>The incident board lights red.</td><td>Obvious</td><td>Contain the host or account; Preserve evidence</td><td>The team moves from alert triage to coordinated incident response.</td></tr>
+<tr><td>7</td><td>The last light</td><td>One unexplained beacon blinks, then disappears.</td><td>Subtle</td><td>Query the detection; Preserve evidence; Contain the host or account</td><td>The immediate intrusion is contained in our fictional scenario. The investigation is not over.</td></tr></table>
+<p class="note"><b>Scoring (from the game rules):</b> each correct Blue action +2 (once per round). Containment needs evidence: +3 only when contain is backed by another correct action. Contain with no evidence: Blue −1. Contain on a trap round: Blue −3. Loud card (noise 2) plus Query: Blue +1, Phantom −1. No correct action: Phantom +2. Each round the Phantom is not contained: Phantom +1.</p>
+<h2>4. Feedback form (one per player, anonymous)</h2>
+<div class="form">
+<p>1. Which side did you play? ☐ Phantom ☐ Blue</p>
+<p>2. Did you understand the rules after round 1? ☐ Yes ☐ Partly ☐ No</p>
+<p>3. Which round felt unfair? Why?<br><span class="line"></span><br><span class="line"></span></p>
+<p>4. Did the game teach you something about detection or response? What?<br><span class="line"></span><br><span class="line"></span></p>
+<p>5. Fun (1 dull to 5 great): ☐1 ☐2 ☐3 ☐4 ☐5</p>
+<p>6. Realism (1 not realistic to 5 very realistic): ☐1 ☐2 ☐3 ☐4 ☐5</p>
+<p>7. What would you change?<br><span class="line"></span><br><span class="line"></span></p>
+<p>8. Optional: your role or experience (for example student, SOC analyst, red teamer, other)<br><span class="line"></span></p>
+</div>
+</body></html>
