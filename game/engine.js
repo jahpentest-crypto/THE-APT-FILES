@@ -49,9 +49,12 @@
   // obvious signals (visible rounds), where they take the first correct action. On subtle
   // rounds they investigate, so they miss the key signal unless a human picks it.
   // On trap rounds they only investigate. Every blue bot makes the same pick.
+  // Containment goes last in the order, so a bot only contains after an evidence action.
   function botBlueAction(round, blueIndex) {
     if (round.trap || !round.visible) return 'investigate';
-    return round.good[0];
+    var ordered = round.good.filter(function (a) { return a !== 'contain'; })
+      .concat(round.good.indexOf('contain') >= 0 ? ['contain'] : []);
+    return ordered[blueIndex % ordered.length];
   }
 
   function resolveRound(round, redCard, blueActions) {
@@ -68,16 +71,19 @@
     var hits = picks.filter(function (a) { return round.good.indexOf(a) >= 0; });
     blueDelta += 2 * hits.length;
 
-    var contained = !round.trap && picks.indexOf('contain') >= 0;
+    // Containment needs evidence: the team must also take at least one correct
+    // investigative action in the same round. Containing on its own does not stop the Phantom.
+    var support = hits.filter(function (a) { return a !== 'contain'; });
+    var contained = !round.trap && picks.indexOf('contain') >= 0 && support.length > 0;
     if (round.trap && picks.indexOf('contain') >= 0) {
       blueDelta -= 3;
       notes.push('False containment: the tool was legitimate. The context was the real issue.');
     } else if (contained) {
       blueDelta += 3;
-      notes.push('Containment landed before the objective.');
+      notes.push('Containment landed, backed by evidence.');
     } else if (picks.indexOf('contain') >= 0) {
       blueDelta -= 1;
-      notes.push('Premature containment. The evidence was not ready.');
+      notes.push('Containment without evidence did not stop the Phantom.');
     }
 
     if (card.noise >= 2 && picks.indexOf('query') >= 0) {

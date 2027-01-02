@@ -52,7 +52,30 @@ assert.throws(() => G.resolveRound(G.ROUNDS[0], 'made_up_card', ['investigate'])
 // 9. Bots miss subtle rounds and spot obvious ones.
 assert.strictEqual(G.botBlueAction(G.ROUNDS[1], 0), 'investigate');
 assert.strictEqual(G.botBlueAction(G.ROUNDS[0], 0), 'investigate');
-assert.strictEqual(G.botBlueAction(G.ROUNDS[5], 0), 'contain');
+assert.strictEqual(G.botBlueAction(G.ROUNDS[5], 0), 'preserve');
+assert.strictEqual(G.botBlueAction(G.ROUNDS[5], 1), 'contain');
+
+// 10. Containment alone is not enough: it does not stop the Phantom and costs Blue a point.
+const alone = G.resolveRound(G.ROUNDS[0], 'trusted_update', ['contain']);
+assert.strictEqual(alone.contained, false);
+assert.ok(alone.blueDelta < 0);
+assert.ok(alone.redDelta >= 2);
+
+// 11. A Blue team that only ever contains loses to the Phantom.
+const spam = G.createGame(['red']);
+for (let r = 0; r < G.ROUNDS.length; r++) {
+  const R = G.ROUNDS[spam.round];
+  G.playRound(spam, R.redScript, ['contain', 'contain', 'contain']);
+}
+assert.strictEqual(G.winner(spam), 'The Phantom', 'only-contain must not win');
+
+// 12. Blue with evidence still wins when it uses the right actions.
+const sound = G.createGame(['red']);
+for (let r = 0; r < G.ROUNDS.length; r++) {
+  const R = G.ROUNDS[sound.round];
+  G.playRound(sound, R.redScript, R.good.slice(0, 3).concat(['investigate', 'investigate']).slice(0, 3));
+}
+assert.ok(sound.blueScore > spam.blueScore, 'correct play must beat only-contain');
 
 console.log('ok: all engine checks passed');
 console.log('all-bot game result:', bots.redScore, 'red vs', bots.blueScore, 'blue ->', G.winner(bots));

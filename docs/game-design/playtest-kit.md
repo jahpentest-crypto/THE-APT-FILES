@@ -69,9 +69,9 @@
 7. Anything you would change?
 8. Optional: your role or experience (for example, student, SOC analyst, red teamer, other). Do not put your name or contact details on this form.
 
-## Known issue to watch for
+## Fixed issue to check
 
-If the Blue team picks only *Contain* every round, they can still win. Watch whether any table finds this on their own, and write down exactly what they did.
+Earlier, a Blue team that only picked *Contain* could win. Containment now needs evidence: at least one correct investigative action in the same round. A contain-only team loses. Check that the facilitator's score sheet applies this rule, and write down any table that still finds a way to win by containing alone.
 
 ## What we're looking for
 
