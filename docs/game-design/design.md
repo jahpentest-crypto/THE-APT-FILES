@@ -85,6 +85,17 @@ The scene titles, captions and ATT&CK IDs come straight from `season-data.js`, s
 - **No leaderboard yet.** A leaderboard needs a backend, which would be a separate decision.
 - **Fictional telemetry only**, generated from scripts. No real logs, no real hostnames, no real tools.
 
+## Safety model
+
+The game borrows the safety principles behind hands-on training platforms. Right now the game is fully offline, so most of these apply to the future live range.
+
+- **Isolation:** the game runs fully offline in the browser. A live range would get its own offline network with no route to the internet or to real systems.
+- **Curated content:** staff write every card, log line and scenario. Players choose from fixed menus, not open-ended input.
+- **Clear rules:** a short code of conduct in the game says what's allowed: practise on the fictional case only, no attempts on real systems, no sharing of anything that could be misused. Players who break it lose their place in the session.
+- **Monitoring and abuse controls:** for any online or shared version, the team must be able to review reports and shut a session or account down quickly.
+- **Age and consent:** any future live range needs an age policy and explicit consent before sharing data.
+- **Review before each new case:** a second reviewer checks every new case for realism that could be misused before it ships.
+
 ## Not in scope
 
 - **No live systems.** Nothing in the game connects to a real host, service or network.
