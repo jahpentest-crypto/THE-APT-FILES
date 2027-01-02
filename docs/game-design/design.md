@@ -85,6 +85,16 @@ The scene titles, captions and ATT&CK IDs come straight from `season-data.js`, s
 - **No leaderboard yet.** A leaderboard needs a backend, which would be a separate decision.
 - **Fictional telemetry only**, generated from scripts. No real logs, no real hostnames, no real tools.
 
+## Not in scope
+
+- **No live systems.** Nothing in the game connects to a real host, service or network.
+- **No phishing infrastructure.** The game has no mail server, no sending, no tracking links and no real domains. Phishing lessons appear as a **simulated inbox** inside the game. Players sort fictional messages and explain the red flags.
+- **No exploit server or exploit authoring.** Players never write or run exploit code.
+- **No outside red-team tooling or tradecraft as a source.** The game's content comes from MITRE ATT&CK and D3FEND and from the comic's own fiction.
+- **No autonomous AI attacker.**
+
+Hands-on, live-range training is a separate project. Its prerequisites are a legal review, isolated and offline infrastructure, authorisation rules, abuse controls and a cost plan. It won't be built from this design.
+
 ## Roadmap
 
 1. **Paper prototype.** Test the cards and scoring with 5 to 10 people in a room. Expect to change the scoring after this.
@@ -99,6 +109,8 @@ The scene titles, captions and ATT&CK IDs come straight from `season-data.js`, s
 - Do players want to play the other side?
 
 ## Open questions
+
+- Should the simulated inbox (phishing lesson) be part of File 001 or its own case?
 
 - Should bot difficulty be chosen by the player, or scale with the number of people in the session?
 - Who will run the paper playtests?
