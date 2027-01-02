@@ -4,6 +4,24 @@
 
 This is a teaching game. It is not a live-hacking platform. Nothing in it touches a real system, and it has no code-writing or exploit-building mechanic.
 
+## Seats and players
+
+A session has **four seats**: the Phantom (Red), Marcus, Nina and Alex (Blue).
+
+- Any seat can be played by a person or by a **bot**.
+- A session can have **one to three people**. The remaining seats are bots, so there is always at least one bot.
+- Players can pick their seat, or the game can assign one.
+- A solo player can take any seat and play against bots in the others.
+
+## Bots (simulated players)
+
+Bots play by the same rules and use the same menus as people. They are not a separate attack engine.
+
+- **Phantom bot:** follows the File 001 storyline, with a few scripted branches and some randomness. It only picks from the action cards, so it can't plan new attacks.
+- **Blue bots:** follow a fixed rule set, such as "investigate the flagged signal first" and "preserve evidence before containing." They never use the full feed, so they can't solve the case unusually fast.
+- **No AI model in the first version.** Rule-based bots are predictable, easy to test and free to run. A language model could later act as a coach or a hint system, but not as an attacker.
+- **Difficulty** is set by how many signals the bots notice and how often they make the wrong containment call.
+
 ## Core loop
 
 Eight rounds, one per scene in File 001. Each round:
@@ -62,7 +80,7 @@ The scene titles, captions and ATT&CK IDs come straight from `season-data.js`, s
 
 ## Scope for the first version
 
-- **One case (File 001)**, played single-player against a scripted Red, or hotseat with two people.
+- **One case (File 001)**, playable from one player up to three people, with bots filling the remaining seats.
 - **Static page, no accounts, no server.** Scores stay on the player's device. This keeps the site's strict security policy, which allows no outbound requests.
 - **No leaderboard yet.** A leaderboard needs a backend, which would be a separate decision.
 - **Fictional telemetry only**, generated from scripts. No real logs, no real hostnames, no real tools.
@@ -82,6 +100,6 @@ The scene titles, captions and ATT&CK IDs come straight from `season-data.js`, s
 
 ## Open questions
 
-- Should the first version have a single-player Red AI, or is hotseat enough?
+- Should bot difficulty be chosen by the player, or scale with the number of people in the session?
 - Who will run the paper playtests?
 - Do you want a short "what you learned" card that players can share? It would be a good way to promote the comic.
